@@ -233,12 +233,11 @@ function update() {
   if (player.invincible > 0) player.invincible--;
 
   const wpn = WEAPONS[player.weapon];
-  const attackActive = player.attackDuration > wpn.cooldown * 0.3;
 
-  // Attack
+  // Attack (trigger first)
   if (keys['Space'] && player.attackCooldown === 0) {
     player.attackCooldown = wpn.cooldown;
-    player.attackDuration = wpn.cooldown * 0.5;
+    player.attackDuration = Math.max(12, wpn.cooldown * 0.5);
 
     if (wpn.type === 'ranged') {
       projectiles.push({
@@ -253,7 +252,8 @@ function update() {
     }
   }
 
-  // Melee attack hitbox
+  // Melee attack hitbox - active for most of the attack animation
+  const attackActive = player.attackDuration > 2;
   const attackBox = attackActive && wpn.type === 'melee' ? {
     x: player.facing === 'right' ? player.x + player.width : player.x - wpn.hitboxW,
     y: player.y + 6,
@@ -383,6 +383,7 @@ function startGame(weapon) {
   initFloor(currentFloor);
   updateUI();
   gameRunning = true;
+  document.getElementById('game-canvas').focus();
 }
 
 function showWeaponSelect() {
@@ -406,5 +407,7 @@ document.querySelectorAll('.weapon-btn').forEach(btn => {
 
 document.getElementById('restart-btn').addEventListener('click', () => showWeaponSelect());
 document.getElementById('victory-restart-btn').addEventListener('click', () => showWeaponSelect());
+
+canvas.addEventListener('click', () => { if (gameRunning) canvas.focus(); });
 
 gameLoop();
