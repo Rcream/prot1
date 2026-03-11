@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bear vs Bees - Honey Tower Roguelite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <h1>🐻 HONEY TOWER 🍯</h1>
+      <div class="stats">
+        <span class="stat" id="health-display">❤️ 100</span>
+        <span class="stat" id="honey-display">🍯 0</span>
+        <span class="stat" id="floor-display">⬇️ Floor 1</span>
+      </div>
+    </header>
+
+    <div id="menu-screen">
+      <div class="menu-content">
+        <h2>Bear vs Bees</h2>
+        <p class="subtitle">Descend the beehive tower for the Ultimate Honey!</p>
+        <p class="controls">WASD / Arrows - Move | SPACE - Attack</p>
+        <button id="start-btn">START GAME</button>
+      </div>
+    </div>
+
+    <div id="weapon-select-screen" class="hidden">
+      <div class="menu-content">
+        <h2>Choose Your Weapon</h2>
+        <div class="weapon-choices">
+          <button class="weapon-btn" data-weapon="chainsaw">
+            <span class="weapon-icon">🪚</span>
+            <span class="weapon-name">Chainsaw</span>
+            <span class="weapon-desc">High damage, slow swing</span>
+          </button>
+          <button class="weapon-btn" data-weapon="gun">
+            <span class="weapon-icon">🔫</span>
+            <span class="weapon-name">Gun</span>
+            <span class="weapon-desc">Ranged, fast shots</span>
+          </button>
+          <button class="weapon-btn" data-weapon="spear">
+            <span class="weapon-icon">🔱</span>
+            <span class="weapon-name">Spear</span>
+            <span class="weapon-desc">Long reach, medium damage</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-over-screen" class="hidden">
+      <div class="menu-content">
+        <h2>Game Over</h2>
+        <p id="final-stats">You reached Floor 0</p>
+        <button id="restart-btn">TRY AGAIN</button>
+      </div>
+    </div>
+
+    <div id="victory-screen" class="hidden">
+      <div class="menu-content">
+        <h2>🐻 YOU DID IT! 🍯</h2>
+        <p>The Ultimate Honey is yours!</p>
+        <button id="victory-restart-btn">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <canvas id="game-canvas" width="640" height="480"></canvas>
+
+    <div id="floor-transition" class="hidden">
+      <span id="transition-text">Floor 2</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
